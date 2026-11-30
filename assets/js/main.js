@@ -130,12 +130,18 @@
     });
   }
 
-  /* ---------- Page transitions (iris) ---------- */
+  /* ---------- Page transitions (ivory curtain with the studio wordmark) ---------- */
   const pt = document.querySelector('.pt');
+  const ptMark = pt.querySelector('.pt__mark');
   let fromTransition = false;
   try { fromTransition = sessionStorage.getItem('pt') === '1'; sessionStorage.removeItem('pt'); } catch (e) {}
   if (fromTransition && !reduced) {
-    gsap.fromTo(pt, { clipPath: 'circle(150% at 50% 50%)' }, { clipPath: 'circle(0% at 50% 50%)', duration: 1.1, ease: 'expo.inOut', delay: .1 });
+    // arrive: curtain is closed, then lifts away upwards
+    gsap.set(pt, { clipPath: 'inset(0% 0 0% 0)' });
+    gsap.set(ptMark, { autoAlpha: 1, yPercent: 0 });
+    gsap.timeline({ delay: .15 })
+      .to(ptMark, { yPercent: -60, autoAlpha: 0, duration: .6, ease: 'power3.in' })
+      .to(pt, { clipPath: 'inset(0% 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=.2');
   }
   document.addEventListener('click', e => {
     if (e.defaultPrevented) return;   // e.g. portfolio filters handle their own clicks
@@ -146,9 +152,35 @@
     if (reduced) return;
     e.preventDefault();
     try { sessionStorage.setItem('pt', '1'); } catch (err) {}
-    gsap.to(pt, { clipPath: 'circle(150% at 50% 50%)', duration: .9, ease: 'expo.inOut', onComplete: () => (window.location.href = href) });
+    // leave: curtain rises from the bottom, wordmark slides in, then navigate
+    gsap.timeline({ onComplete: () => (window.location.href = href) })
+      .fromTo(pt, { clipPath: 'inset(100% 0 0% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: .9, ease: 'expo.inOut' })
+      .fromTo(ptMark, { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .6, ease: 'expo.out' }, '-=.35');
   });
-  window.addEventListener('pageshow', e => { if (e.persisted) gsap.set(pt, { clipPath: 'circle(0% at 50% 50%)' }); });
+  window.addEventListener('pageshow', e => { if (e.persisted) gsap.set(pt, { clipPath: 'inset(0% 0 100% 0)' }); });
+
+  /* ---------- Magnetic buttons (desktop) ---------- */
+  if (fine && !reduced) {
+    document.querySelectorAll('.btn-lux').forEach(btn => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: .6, ease: 'elastic.out(1, .4)' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: .6, ease: 'elastic.out(1, .4)' });
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width / 2) * .28);
+        yTo((e.clientY - r.top - r.height / 2) * .38);
+      });
+      btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+    });
+  }
+
+  /* ---------- Scroll-velocity skew on image rows ---------- */
+  if (!reduced) {
+    const skewEls = document.querySelectorAll('[data-skew]');
+    if (skewEls.length) {
+      const setSkew = gsap.quickTo(skewEls, 'skewY', { duration: .5, ease: 'power3' });
+      ScrollTrigger.create({ onUpdate: self => setSkew(gsap.utils.clamp(-4, 4, self.getVelocity() / -400)) });
+    }
+  }
 
   /* ---------- Reveal system (call App.reveal(root) for dynamic content) ---------- */
   function splitWords(el) {
@@ -173,7 +205,13 @@
       if (reduced) return;
       const type = el.dataset.reveal;
       const st = { trigger: el, start: 'top 88%' };
-      if (type === 'text') {
+      if (type === 'scrub') {
+        // words light up one by one as the paragraph scrolls through the viewport
+        splitWords(el);
+        el.classList.add('is-scrub');
+        gsap.fromTo(el.querySelectorAll('.wi'), { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 45%', scrub: true } });
+      } else if (type === 'text') {
         splitWords(el);
         gsap.from(el.querySelectorAll('.wi'), { yPercent: 110, duration: 1.2, stagger: .035, ease: 'expo.out', scrollTrigger: st });
       } else if (type === 'iris') {

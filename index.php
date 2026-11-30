@@ -18,13 +18,14 @@ $spots = [
 require __DIR__ . '/includes/header.php';
 ?>
 
-  <!-- Loader -->
+  <!-- Loader: wordmark letters rise, counter + hairline progress, then the curtain lifts -->
   <div class="loader" role="status" aria-label="Loading">
-    <div class="loader__ring">
-      <svg viewBox="0 0 112 112" width="112" height="112"><circle cx="56" cy="56" r="55"/></svg>
-      <div class="loader__num">0</div>
+    <div class="loader__word" aria-hidden="true"><?php foreach (mb_str_split($SITE['studioName']) as $ch): ?><span class="loader__ch"><i><?= $ch === ' ' ? '&nbsp;' : e($ch) ?></i></span><?php endforeach; ?></div>
+    <div class="loader__foot">
+      <span class="loader__tag"><?= e($SITE['tagline']) ?></span>
+      <span class="loader__num">000</span>
     </div>
-    <div class="loader__brand"><?= e($SITE['studioName']) ?></div>
+    <div class="loader__bar"><i></i></div>
   </div>
 
   <main>
@@ -68,7 +69,7 @@ require __DIR__ . '/includes/header.php';
         <div class="intro-grid">
           <div><span class="eyebrow" data-reveal="fade">(01) The Studio</span></div>
           <div>
-            <p class="statement" data-reveal="text">An independent studio crafting <em>cinematic</em> photography for people and brands who refuse to be ordinary.</p>
+            <p class="statement" data-reveal="scrub">An independent studio crafting <em>cinematic</em> photography for people and brands who refuse to be ordinary.</p>
             <p class="lead-lux mt-4" data-reveal="fade">We work where light, composition and story meet — from a single product still to a three-day wedding.</p>
             <a href="about.php" class="link-line mt-4" data-reveal="fade">About the studio</a>
           </div>
@@ -106,6 +107,41 @@ require __DIR__ . '/includes/header.php';
       </div>
     </section>
 
+    <!-- A wedding in four chapters: pinned; each photo wipes over the last as you scroll -->
+<?php
+$chapters = [
+  ['src' => 'assets/images/gallery/wedding/joyful-haldi-celebration-in-bloom.webp',        'k' => 'Haldi',       't' => 'Turmeric & laughter', 'l' => 'The morning begins in yellow — marigolds, family and the first happy tears.'],
+  ['src' => 'assets/images/gallery/wedding/golden-hour-indian-wedding-baraat.webp',        'k' => 'Baraat',      't' => 'The arrival',         'l' => 'Dhol, dust and colour as the groom arrives — loud, joyful and unrepeatable.'],
+  ['src' => 'assets/images/gallery/wedding/golden-palace-wedding-celebration.webp',        'k' => 'Celebration', 't' => 'Under the lights',    'l' => 'An evening of vows, music and the people who matter most.'],
+  ['src' => 'assets/images/gallery/wedding/tearful-indian-wedding-sendoff.webp',           'k' => 'Vidaai',      't' => 'The farewell',        'l' => 'The quietest moment of the day — and the one every family keeps.'],
+];
+?>
+    <section class="story" aria-label="A wedding in four chapters">
+      <div class="story__pin">
+        <div class="container-lux story__grid">
+          <div class="story__copy">
+            <span class="eyebrow">(03) A wedding story</span>
+            <h2 class="display-l mt-3">One day, <span class="italic gold">four chapters.</span></h2>
+            <div class="story__chapters">
+<?php foreach ($chapters as $i => $c): ?>
+              <div class="story__ch<?= $i === 0 ? ' is-on' : '' ?>">
+                <span class="story__k"><b><?= num2($i + 1) ?></b> <?= e($c['k']) ?></span>
+                <h3 class="display-m"><?= e($c['t']) ?></h3>
+                <p class="lead-lux m-0"><?= e($c['l']) ?></p>
+              </div>
+<?php endforeach; ?>
+            </div>
+            <div class="story__dots" aria-hidden="true"><?php foreach ($chapters as $i => $c): ?><i class="<?= $i === 0 ? 'is-on' : '' ?>"></i><?php endforeach; ?></div>
+          </div>
+          <div class="story__stage frame">
+<?php foreach ($chapters as $i => $c): $ph = photo_by_src($c['src']); ?>
+            <div class="story__img media <?= wm_class($ph) ?>"><img src="<?= e($c['src']) ?>" alt="<?= e($c['k'] . ' — ' . $c['t']) ?>" loading="lazy"<?= img_pos($ph) ?>></div>
+<?php endforeach; ?>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Floating gallery (echo of scene 4) -->
     <section class="section" aria-label="Gallery">
       <div class="container-lux">
@@ -116,7 +152,7 @@ require __DIR__ . '/includes/header.php';
 <?php endforeach; ?>
           <div class="center-copy">
             <div class="orb" aria-hidden="true"></div>
-            <span class="eyebrow">(03) The Gallery</span>
+            <span class="eyebrow">(04) The Gallery</span>
             <h2 class="display-l mt-3" data-reveal="text">Beyond the <span class="italic gold">frame.</span></h2>
             <a href="photography.php" class="btn-lux mt-4"><span>View the gallery</span><span class="arr"></span></a>
           </div>
@@ -128,14 +164,14 @@ require __DIR__ . '/includes/header.php';
     <section class="section quote-sec">
       <div class="container-lux">
         <span class="eyebrow eyebrow--center" data-reveal="fade">Our way</span>
-        <blockquote class="quote" data-reveal="text">We don't stage your day. We <em>wait</em> for it — the glance, the laugh, the quiet before the vows.</blockquote>
+        <blockquote class="quote" data-reveal="scrub">We don't stage your day. We <em>wait</em> for it — the glance, the laugh, the quiet before the vows.</blockquote>
         <p class="label mt-4" data-reveal="fade">— <?= e($SITE['studioName']) ?></p>
       </div>
     </section>
 
     <!-- Photo strip -->
     <div class="strip" aria-label="Recent photographs">
-      <div class="strip__track">
+      <div class="strip__track" data-skew>
 <?php $stripPhotos = array_slice($DATA['photos'], 0, 10); foreach ([0, 1] as $copy): foreach ($stripPhotos as $ph): ?>
         <figure class="strip__item"<?= $copy ? ' aria-hidden="true"' : '' ?>><div class="media <?= wm_class($ph, true) ?>"><img src="<?= e($ph['src']) ?>" alt="<?= $copy ? '' : e($ph['title']) ?>" loading="lazy"<?= img_pos($ph) ?>></div></figure>
 <?php endforeach; endforeach; ?>
@@ -145,7 +181,7 @@ require __DIR__ . '/includes/header.php';
     <!-- Services teaser -->
     <section class="section bg-2">
       <div class="container-lux">
-        <span class="eyebrow">(04) Services</span>
+        <span class="eyebrow">(05) Services</span>
         <h2 class="display-l mt-3 mb-5" data-reveal="text">Every story. <span class="italic gold">One eye.</span></h2>
         <div class="svc-split">
 <?php foreach (['People & Weddings', 'Brands & Commercial'] as $group): ?>
@@ -170,7 +206,7 @@ $typeRows = array_chunk(array_column($allSvc, 'name'), (int) ceil(count($allSvc)
 ?>
     <section class="tslide" aria-label="What we photograph">
       <p class="sr-only"><?= e(implode('. ', array_column($allSvc, 'name'))) ?>.</p>
-      <div class="tslide__rows" aria-hidden="true">
+      <div class="tslide__rows" aria-hidden="true" data-skew>
 <?php foreach ($typeRows as $r => $names): $line = implode('. ', $names) . '. '; ?>
         <div class="tslide__row<?= $r % 2 ? ' tslide__row--rev' : '' ?>"><div class="tslide__track"><span><?= e($line) ?></span><span><?= e($line) ?></span></div></div>
 <?php endforeach; ?>

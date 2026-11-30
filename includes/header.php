@@ -27,7 +27,7 @@ $NAV_SVC     = $DETAILS ?? require __DIR__ . '/service-details.php';   // taglin
   <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
 </head>
 <body data-page="<?= e($page) ?>">
-  <div class="pt" aria-hidden="true"></div>
+  <div class="pt" aria-hidden="true"><div class="pt__mark"><span class="pt__name"><?= e($SITE['studioName']) ?></span><span class="pt__tag"><?= e($SITE['tagline']) ?></span></div></div>
   <div class="cursor" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
   <header class="nav" id="nav">
     <a href="index.php" class="nav__brand" aria-label="<?= e($SITE['studioName']) ?> home"><i></i><span><?= e($SITE['studioName']) ?></span></a>

@@ -90,9 +90,17 @@
   /* ---------- start after the loader has opened ---------- */
   setMeta(0);
   kenBurns(slides[0]);
-  Promise.race([App.heroReady, new Promise(r => setTimeout(r, 3500))]).then(() => setTimeout(() => runBar(0), 1200));
+  Promise.race([App.heroReady, new Promise(r => setTimeout(r, 3500))]).then(() => setTimeout(() => runBar(0), 3200));
 
-  /* subtle depth: headline drifts up as you scroll past the hero */
-  if (!App.reduced) gsap.to('.hero-layer--intro', { yPercent: -18, autoAlpha: .2, ease: 'none',
-    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  /* scroll: the framed print opens out to a full-bleed image (pinned briefly), then the headline drifts away */
+  if (!App.reduced) {
+    const frame = hero.querySelector('.hs__frame');
+    gsap.matchMedia().add('(min-width: 768px)', () => {
+      gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=75%', scrub: .6, pin: true, anticipatePin: 1 } })
+        .to(frame, { top: 0, left: 0, right: 0, bottom: 0, borderRadius: 0, ease: 'none' }, 0)
+        .to('.hero-layer--intro', { yPercent: -12, ease: 'none' }, 0);
+    });
+    gsap.to('.hero-layer--intro', { autoAlpha: .15, ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top -60%', end: 'bottom top', scrub: true } });
+  }
 })();
