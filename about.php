@@ -14,14 +14,13 @@ require __DIR__ . '/includes/header.php';
           <span class="sp-hero__idx" data-reveal="fade">N° 02 <i></i> The Studio</span>
           <h1 class="display-xl" data-reveal="text">Beyond the <span class="italic gold">frame.</span></h1>
           <p class="lead-lux mt-4" data-reveal="fade">We turn moments, people and products into photographs with light, intent and story.</p>
-          <div class="sp-hero__sign" data-reveal="fade"><span class="label">Based in</span><span class="sp-hero__city"><?= e($SITE['city']) ?></span></div>
         </div>
         <figure class="sp-hero__media">
           <div class="frame"><div class="media media--4x5 wm" data-reveal="clip"><img src="assets/images/gallery/wedding/bridal-dressing-in-warm-golden-light.webp" alt="Bride getting ready in warm golden light" fetchpriority="high" style="object-position:center 30%"></div></div>
-          <div class="frame sp-hero__inset" aria-hidden="true"><div class="media media--1x1"><img src="assets/images/gallery/wedding/henna-hands-and-golden-rings.webp" alt=""></div></div>
           <figcaption class="label">Getting Ready — Wedding</figcaption>
         </figure>
       </div>
+      <div class="container-lux"><div class="sp-hero__bar" data-reveal="fade"><span><b>N° 02</b> The Studio</span><span>Weddings · People · Brands</span><span><?= e($SITE['city']) ?></span><span class="sp-hero__scroll">Scroll <i></i></span></div></div>
     </section>
 
     <section class="pb-5">
@@ -54,7 +53,7 @@ require __DIR__ . '/includes/header.php';
       </div>
     </section>
 
-    <section class="section">
+    <section class="section noir">
       <div class="container-lux">
         <span class="eyebrow">Methodology</span>
         <h2 class="display-l mt-3 mb-5" data-reveal="text">How we <span class="italic gold">work.</span></h2>

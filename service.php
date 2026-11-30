@@ -176,7 +176,7 @@ require __DIR__ . '/includes/header.php';
     </section>
 <?php endif; ?>
 
-    <section class="section<?= ($gallery || !empty($d['shots'])) ? '' : ' bg-2' ?>">
+    <section class="section noir">
       <div class="container-lux">
         <span class="eyebrow">How it works</span>
         <h2 class="display-l mt-3 mb-5" data-reveal="text">From first call to <span class="italic gold">final frame.</span></h2>

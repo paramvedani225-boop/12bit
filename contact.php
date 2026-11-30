@@ -63,10 +63,10 @@ require __DIR__ . '/includes/header.php';
         </div>
         <figure class="sp-hero__media">
           <div class="frame"><div class="media media--4x5 wm" data-reveal="clip"><img src="assets/images/gallery/wedding/serene-south-asian-bridal-portrait.webp" alt="Bridal portrait by the window" fetchpriority="high" style="object-position:center 25%"></div></div>
-          <div class="frame sp-hero__inset" aria-hidden="true"><div class="media media--1x1"><img src="assets/images/gallery/pre-wedding/golden-cafe-stroll-in-pondicherry.webp" alt=""></div></div>
           <figcaption class="label">The Bride — Wedding</figcaption>
         </figure>
       </div>
+      <div class="container-lux"><div class="sp-hero__bar" data-reveal="fade"><span><b>N° 04</b> Contact</span><span>Reply within two working days</span><span><?= e($SITE['city']) ?></span><span class="sp-hero__scroll">Scroll <i></i></span></div></div>
     </section>
     <section class="section pt-0">
       <div class="container-lux contact-grid">
@@ -85,7 +85,7 @@ require __DIR__ . '/includes/header.php';
             </ol>
           </div>
         </div>
-        <form class="form-lux form-card" id="inquiry" method="post" action="contact.php" novalidate>
+        <form class="form-lux form-card noir" id="inquiry" method="post" action="contact.php" novalidate>
           <div class="form-card__head"><span class="eyebrow">Enquiry</span><h2 class="display-s mt-2">Tell us about your <span class="italic gold">story.</span></h2></div>
           <div class="row g-0 column-gap-4">
             <div class="col-md field<?= $fieldCls('name') ?>"><label for="f-name">Full Name <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="120" value="<?= $val('name') ?>"<?= $inputCls('name') ?>><div class="err">Please enter your full name.</div></div>

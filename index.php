@@ -67,7 +67,7 @@ require __DIR__ . '/includes/header.php';
     <section class="section section--intro">
       <div class="container-lux">
         <div class="intro-grid">
-          <div><span class="eyebrow" data-reveal="fade">(01) The Studio</span></div>
+          <div><span class="eyebrow" data-reveal="fade"><b>N° 01</b> The Studio</span></div>
           <div>
             <p class="statement" data-reveal="scrub">An independent studio crafting <em>cinematic</em> photography for people and brands who refuse to be ordinary.</p>
             <p class="lead-lux mt-4" data-reveal="fade">We work where light, composition and story meet — from a single product still to a three-day wedding.</p>
@@ -87,7 +87,7 @@ require __DIR__ . '/includes/header.php';
     <section class="hp section--tight bg-2" aria-label="Selected projects">
       <div class="container-lux">
         <div class="hp__head">
-          <div><span class="eyebrow">(02) Selected Projects</span><h2 class="display-l mt-3" data-reveal="text">Selected <span class="italic gold">work.</span></h2></div>
+          <div><span class="eyebrow"><b>N° 02</b> Selected Projects</span><h2 class="display-l mt-3" data-reveal="text">Selected <span class="italic gold">work.</span></h2></div>
           <p class="lead-lux m-0">Weddings, pre-wedding stories and studio portraits from recent commissions.</p>
         </div>
       </div>
@@ -116,11 +116,11 @@ $chapters = [
   ['src' => 'assets/images/gallery/wedding/tearful-indian-wedding-sendoff.webp',           'k' => 'Vidaai',      't' => 'The farewell',        'l' => 'The quietest moment of the day — and the one every family keeps.'],
 ];
 ?>
-    <section class="story" aria-label="A wedding in four chapters">
+    <section class="story noir" aria-label="A wedding in four chapters">
       <div class="story__pin">
         <div class="container-lux story__grid">
           <div class="story__copy">
-            <span class="eyebrow">(03) A wedding story</span>
+            <span class="eyebrow"><b>N° 03</b> A wedding story</span>
             <h2 class="display-l mt-3">One day, <span class="italic gold">four chapters.</span></h2>
             <div class="story__chapters">
 <?php foreach ($chapters as $i => $c): ?>
@@ -151,8 +151,8 @@ $chapters = [
             <div class="media media--4x5 <?= wm_class($ph, true) ?>"><img src="<?= e($ph['src']) ?>" alt="<?= e($ph['title'] . ' — ' . $ph['cat']) ?>" loading="lazy"<?= img_pos($ph) ?>></div></a>
 <?php endforeach; ?>
           <div class="center-copy">
-            <div class="orb" aria-hidden="true"></div>
-            <span class="eyebrow">(04) The Gallery</span>
+            <a href="photography.php" class="seal" aria-label="View the gallery"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#sealPath" textLength="486" lengthAdjust="spacing">12 Bit Stories · Cinematic Photography · </textPath></text></svg><span class="seal__core">View</span></a>
+            <span class="eyebrow"><b>N° 04</b> The Gallery</span>
             <h2 class="display-l mt-3" data-reveal="text">Beyond the <span class="italic gold">frame.</span></h2>
             <a href="photography.php" class="btn-lux mt-4"><span>View the gallery</span><span class="arr"></span></a>
           </div>
@@ -171,7 +171,7 @@ $chapters = [
 
     <!-- Photo strip -->
     <div class="strip" aria-label="Recent photographs">
-      <div class="strip__track" data-skew>
+      <div class="strip__track">
 <?php $stripPhotos = array_slice($DATA['photos'], 0, 10); foreach ([0, 1] as $copy): foreach ($stripPhotos as $ph): ?>
         <figure class="strip__item"<?= $copy ? ' aria-hidden="true"' : '' ?>><div class="media <?= wm_class($ph, true) ?>"><img src="<?= e($ph['src']) ?>" alt="<?= $copy ? '' : e($ph['title']) ?>" loading="lazy"<?= img_pos($ph) ?>></div></figure>
 <?php endforeach; endforeach; ?>
@@ -181,7 +181,7 @@ $chapters = [
     <!-- Services teaser -->
     <section class="section bg-2">
       <div class="container-lux">
-        <span class="eyebrow">(05) Services</span>
+        <span class="eyebrow"><b>N° 05</b> Services</span>
         <h2 class="display-l mt-3 mb-5" data-reveal="text">Every story. <span class="italic gold">One eye.</span></h2>
         <div class="svc-split">
 <?php foreach (['People & Weddings', 'Brands & Commercial'] as $group): ?>
@@ -206,7 +206,7 @@ $typeRows = array_chunk(array_column($allSvc, 'name'), (int) ceil(count($allSvc)
 ?>
     <section class="tslide" aria-label="What we photograph">
       <p class="sr-only"><?= e(implode('. ', array_column($allSvc, 'name'))) ?>.</p>
-      <div class="tslide__rows" aria-hidden="true" data-skew>
+      <div class="tslide__rows" aria-hidden="true">
 <?php foreach ($typeRows as $r => $names): $line = implode('. ', $names) . '. '; ?>
         <div class="tslide__row<?= $r % 2 ? ' tslide__row--rev' : '' ?>"><div class="tslide__track"><span><?= e($line) ?></span><span><?= e($line) ?></span></div></div>
 <?php endforeach; ?>

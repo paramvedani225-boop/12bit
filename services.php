@@ -31,10 +31,10 @@ require __DIR__ . '/includes/header.php';
         </div>
         <figure class="sp-hero__media">
           <div class="frame"><div class="media media--4x5 wm" data-reveal="clip"><img src="assets/images/gallery/pre-wedding/golden-hour-palace-stroll.webp" alt="Couple walking through heritage arches at golden hour" fetchpriority="high"></div></div>
-          <div class="frame sp-hero__inset" aria-hidden="true"><div class="media media--1x1"><img src="assets/images/gallery/studio/warm-studio-portrait-smile.webp" alt="" style="object-position:center 30%"></div></div>
           <figcaption class="label">Palace Stroll — Pre-Wedding</figcaption>
         </figure>
       </div>
+      <div class="container-lux"><div class="sp-hero__bar" data-reveal="fade"><span><b>N° 03</b> Services</span><span><?= num2(count(array_merge(...array_values($DATA['services'])))) ?> disciplines</span><span><?= e($SITE['city']) ?> &amp; worldwide</span><span class="sp-hero__scroll">Scroll <i></i></span></div></div>
     </section>
     <section class="pb-5">
       <div class="container-lux">
@@ -53,7 +53,7 @@ require __DIR__ . '/includes/header.php';
 <?php endforeach; ?>
       </div>
     </section>
-    <section class="section bg-2">
+    <section class="section noir">
       <div class="container-lux">
         <span class="eyebrow">How a shoot works</span>
         <h2 class="display-l mt-3 mb-5" data-reveal="text">From first call to <span class="italic gold">final frame.</span></h2>

@@ -159,6 +159,19 @@
   });
   window.addEventListener('pageshow', e => { if (e.persisted) gsap.set(pt, { clipPath: 'inset(0% 0 100% 0)' }); });
 
+  /* ---------- Rolling labels: the button text slides up and a copy rolls in ---------- */
+  if (!reduced) {
+    document.querySelectorAll('.btn-lux:not([type="submit"]) > span:not(.arr):not(.roll)').forEach(s => {
+      const t = s.textContent.trim();
+      if (!t || s.children.length) return;
+      s.classList.add('roll');
+      s.innerHTML = '';
+      const a = document.createElement('i'); a.textContent = t;
+      const b = document.createElement('i'); b.textContent = t; b.setAttribute('aria-hidden', 'true');
+      s.append(a, b);
+    });
+  }
+
   /* ---------- Magnetic buttons (desktop) ---------- */
   if (fine && !reduced) {
     document.querySelectorAll('.btn-lux').forEach(btn => {

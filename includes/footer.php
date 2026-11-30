@@ -7,7 +7,7 @@ $pageJs     = $pageJs ?? [];
 $exposeData = $exposeData ?? false;
 $links      = nav_links();
 ?>
-  <footer class="footer">
+  <footer class="footer noir">
     <div class="container-lux">
 <?php if (($page ?? '') !== 'contact'): /* the contact page already says this in its hero */ ?>
       <div class="footer__cta">
