@@ -8,21 +8,19 @@ $description = 'Beyond the frame — our studio, philosophy, process and team.';
 require __DIR__ . '/includes/header.php';
 ?>
   <main>
-    <section class="page-hero bf-hero" id="bfHero">
-      <div class="bf-vf" aria-hidden="true">
-        <span class="bf-vf__c bf-vf__c--tl"></span><span class="bf-vf__c bf-vf__c--tr"></span>
-        <span class="bf-vf__c bf-vf__c--bl"></span><span class="bf-vf__c bf-vf__c--br"></span>
-        <span class="bf-vf__hud bf-vf__hud--tl"><i class="bf-dot"></i><span class="bf-af">Focusing</span></span>
-        <span class="bf-vf__hud bf-vf__hud--br">f/2.8 &middot; 1/250 &middot; ISO <b class="bf-iso">100</b></span>
-        <span class="bf-reticle"><i></i></span>
-      </div>
-      <div class="container-lux bf-inner">
-        <span class="eyebrow bf-eyebrow">About the Studio</span>
-        <h1 class="display-xl bf-title">BEYOND THE <span class="italic gold bf-gold">FRAME.</span></h1>
-        <div class="page-hero__meta">
-          <span class="bf-rule" aria-hidden="true"></span>
-          <p class="lead-lux m-0 bf-lead">We turn moments, people and products into photographs with light, intent and story.</p>
+    <section class="sp-hero">
+      <div class="container-lux sp-hero__grid">
+        <div class="sp-hero__copy">
+          <span class="sp-hero__idx" data-reveal="fade">N° 02 <i></i> The Studio</span>
+          <h1 class="display-xl" data-reveal="text">Beyond the <span class="italic gold">frame.</span></h1>
+          <p class="lead-lux mt-4" data-reveal="fade">We turn moments, people and products into photographs with light, intent and story.</p>
+          <div class="sp-hero__sign" data-reveal="fade"><span class="label">Based in</span><span class="sp-hero__city"><?= e($SITE['city']) ?></span></div>
         </div>
+        <figure class="sp-hero__media">
+          <div class="frame"><div class="media media--4x5 wm" data-reveal="clip"><img src="assets/images/gallery/wedding/bridal-dressing-in-warm-golden-light.webp" alt="Bride getting ready in warm golden light" fetchpriority="high" style="object-position:center 30%"></div></div>
+          <div class="frame sp-hero__inset" aria-hidden="true"><div class="media media--1x1"><img src="assets/images/gallery/wedding/henna-hands-and-golden-rings.webp" alt=""></div></div>
+          <figcaption class="label">Getting Ready — Wedding</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -40,7 +38,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div>
           <p class="lead-lux" data-reveal="fade">Founded on the belief that every photograph should be made with intent, the studio photographs weddings, people and brands with the same cinematic approach — planned light, honest moments and a consistent, timeless grade.</p>
-          <p class="muted mt-4" data-reveal="fade">Replace this paragraph with your studio's story: where you started, who you work with, and what makes your eye different.</p>
+          <p class="muted mt-4" data-reveal="fade">We keep the team small on purpose. The person you meet on the first call is the person behind the camera on the day — and the one who edits every frame you receive.</p>
         </div>
       </div>
     </section>
@@ -89,8 +87,8 @@ require __DIR__ . '/includes/header.php';
 <?php foreach ($DATA['team'] as $m):
   $mono = implode('', array_map(fn($w) => mb_substr($w, 0, 1), preg_split('/\s+/', trim($m['name'])))); ?>
           <div class="team__card" data-reveal="fade">
-            <div class="mono"><?= e($mono) ?></div>
-            <h4><?= e($m['name']) ?></h4><span class="label"><?= e($m['role']) ?></span>
+            <div class="mono"><span><?= e($mono) ?></span></div>
+            <div class="team__meta"><h4><?= e($m['name']) ?></h4><span class="label"><?= e($m['role']) ?></span></div>
           </div>
 <?php endforeach; ?>
         </div>
@@ -99,5 +97,4 @@ require __DIR__ . '/includes/header.php';
   </main>
 
 <?php
-$pageJs = ['assets/js/vf-hero.js'];
 require __DIR__ . '/includes/footer.php';

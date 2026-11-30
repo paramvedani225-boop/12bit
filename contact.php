@@ -53,23 +53,40 @@ $sel      = fn($f, $o) => $values[$f] === $o ? ' selected' : '';
 require __DIR__ . '/includes/header.php';
 ?>
   <main>
-    <section class="page-hero pb-4">
-      <div class="container-lux">
-        <span class="eyebrow" data-reveal="fade">Contact</span>
-        <h1 class="display-xl" data-reveal="text">LET'S CREATE SOMETHING <span class="italic gold">EXTRAORDINARY.</span></h1>
+    <section class="sp-hero sp-hero--contact">
+      <div class="container-lux sp-hero__grid">
+        <div class="sp-hero__copy">
+          <span class="sp-hero__idx" data-reveal="fade">N° 04 <i></i> Contact</span>
+          <h1 class="display-xl" data-reveal="text">Let's create something <span class="italic gold">extraordinary.</span></h1>
+          <p class="lead-lux mt-4" data-reveal="fade">Tell us about your shoot — the date, the place and what you have in mind. We reply to every enquiry within two working days.</p>
+          <a href="#inquiry" class="btn-lux btn-lux--solid mt-4" data-reveal="fade"><span>Start your enquiry</span><span class="arr"></span></a>
+        </div>
+        <figure class="sp-hero__media">
+          <div class="frame"><div class="media media--4x5 wm" data-reveal="clip"><img src="assets/images/gallery/wedding/serene-south-asian-bridal-portrait.webp" alt="Bridal portrait by the window" fetchpriority="high" style="object-position:center 25%"></div></div>
+          <div class="frame sp-hero__inset" aria-hidden="true"><div class="media media--1x1"><img src="assets/images/gallery/pre-wedding/golden-cafe-stroll-in-pondicherry.webp" alt=""></div></div>
+          <figcaption class="label">The Bride — Wedding</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="section pt-4">
+    <section class="section pt-0">
       <div class="container-lux contact-grid">
-        <div>
-          <p class="lead-lux" data-reveal="fade">Tell us about your shoot — the date, the place and what you have in mind. We reply to every enquiry within two working days.</p>
+        <div class="contact-side">
           <dl class="contact-info" data-reveal="fade">
             <dt>Email</dt><dd><a href="mailto:<?= e($SITE['email']) ?>"><?= e($SITE['email']) ?></a></dd>
             <dt>Phone</dt><dd><a href="tel:<?= e(preg_replace('/\s+/', '', $SITE['phone'])) ?>"><?= e($SITE['phone']) ?></a></dd>
             <dt>Studio</dt><dd><?= e($SITE['city']) ?></dd>
           </dl>
+          <div class="next-steps" data-reveal="fade">
+            <span class="eyebrow">What happens next</span>
+            <ol>
+              <li><b>01</b><div><h4>We read every word</h4><p>Your enquiry comes straight to the photographer, not a sales desk.</p></div></li>
+              <li><b>02</b><div><h4>A short call</h4><p>We talk through your date, place, people and the feeling you want.</p></div></li>
+              <li><b>03</b><div><h4>Your tailored quote</h4><p>Availability, coverage and a clear quote — no surprises later.</p></div></li>
+            </ol>
+          </div>
         </div>
-        <form class="form-lux" id="inquiry" method="post" action="contact.php" novalidate>
+        <form class="form-lux form-card" id="inquiry" method="post" action="contact.php" novalidate>
+          <div class="form-card__head"><span class="eyebrow">Enquiry</span><h2 class="display-s mt-2">Tell us about your <span class="italic gold">story.</span></h2></div>
           <div class="row g-0 column-gap-4">
             <div class="col-md field<?= $fieldCls('name') ?>"><label for="f-name">Full Name <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="120" value="<?= $val('name') ?>"<?= $inputCls('name') ?>><div class="err">Please enter your full name.</div></div>
             <div class="col-md field<?= $fieldCls('email') ?>"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required value="<?= $val('email') ?>"<?= $inputCls('email') ?>><div class="err">Please enter a valid email address.</div></div>

@@ -18,7 +18,7 @@ $NAV_SVC     = $DETAILS ?? require __DIR__ . '/service-details.php';   // taglin
   <link rel="preload" as="image" href="<?= e($p) ?>">
 <?php endforeach; ?>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
 <?php foreach ($extraCss as $css): ?>
@@ -63,7 +63,7 @@ $NAV_SVC     = $DETAILS ?? require __DIR__ . '/service-details.php';   // taglin
 <?php endif; ?>
 <?php endforeach; ?>
     </ul>
-    <a href="contact.php" class="btn-lux nav__cta"><span>Start a project</span></a>
+    <a href="contact.php" class="btn-lux nav__cta"><span>Get in touch</span></a>
     <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
   <nav class="mmenu" aria-label="Mobile">

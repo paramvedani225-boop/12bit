@@ -9,10 +9,12 @@ $links      = nav_links();
 ?>
   <footer class="footer">
     <div class="container-lux">
+<?php if (($page ?? '') !== 'contact'): /* the contact page already says this in its hero */ ?>
       <div class="footer__cta">
         <h2 class="display-l" data-reveal="text">Let's create something <span class="italic gold">extraordinary.</span></h2>
         <a href="contact.php" class="btn-lux btn-lux--solid"><span>Start a project</span><span class="arr"></span></a>
       </div>
+<?php endif; ?>
       <div class="footer__cols">
         <div><div class="nav__brand mb-3"><i></i><span><?= e($SITE['studioName']) ?></span></div><p class="muted" style="max-width:34ch"><?= e($SITE['tagline']) ?>. <?= e($SITE['city']) ?>.</p></div>
         <div><h5>Explore</h5><ul>
@@ -33,6 +35,7 @@ $links      = nav_links();
       </div>
       <div class="footer__base"><span>© <?= date('Y') ?> <?= e($SITE['studioName']) ?>. All rights reserved.</span><span>All imagery © <?= e($SITE['studioName']) ?> unless otherwise credited.</span></div>
     </div>
+    <div class="footer__mark" aria-hidden="true"><?= e($SITE['studioName']) ?></div>
   </footer>
 
   <script src="assets/vendor/gsap.min.js"></script>

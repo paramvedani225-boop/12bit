@@ -4,7 +4,9 @@ require __DIR__ . '/includes/bootstrap.php';
 $page        = 'home';
 $title       = $SITE['studioName'] . ' — Cinematic Photography Studio';
 $description = 'Cinematic wedding, portrait, fashion, product and commercial photography.';
-$preload     = [$SITE['hero']['poster']];
+/* Hero slider: landscape photos only, so they fill the frame without awkward crops */
+$heroSlides  = array_slice(array_values(array_filter($DATA['photos'], fn($p) => $p['shape'] === 'wide')), 0, 8);
+$preload     = [$heroSlides[0]['src']];
 
 /* Floating gallery positions (echo of scene 4 of the hero video) */
 $spots = [
@@ -26,15 +28,16 @@ require __DIR__ . '/includes/header.php';
   </div>
 
   <main>
-    <!-- HERO: scroll-controlled cinematic sequence -->
-    <section class="hero-seq" aria-label="Intro">
-      <div class="hero-sticky">
-        <img class="hero-poster" src="<?= e($SITE['hero']['poster']) ?>" alt="" aria-hidden="true">
-        <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <!-- HERO: frame-by-frame photo slider -->
+    <section class="hero-slider" aria-label="Intro" aria-roledescription="carousel">
+      <div class="hs__frame">
+<?php foreach ($heroSlides as $i => $ph): ?>
+        <div class="hs__slide<?= $i === 0 ? ' is-active' : '' ?> <?= wm_class($ph) ?>" data-title="<?= e($ph['title']) ?>" data-cat="<?= e($ph['cat']) ?>"<?= $i ? ' aria-hidden="true"' : '' ?>>
+          <img src="<?= e($ph['src']) ?>" alt="<?= e($ph['title'] . ' — ' . $ph['cat']) ?>"<?= $i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' ?> decoding="async"<?= img_pos($ph) ?>>
+        </div>
+<?php endforeach; ?>
         <div class="hero-shade"></div>
-        <canvas class="hero-wm" aria-hidden="true"></canvas>
 
-        <!-- Scene 1: the hall -->
         <div class="hero-layer hero-layer--intro">
           <span class="eyebrow mb-4">Cinematic Photography Studio</span>
           <h1 class="display-xl">WE CREATE<br><span class="italic gold">VISUAL</span> STORIES.</h1>
@@ -46,30 +49,15 @@ require __DIR__ . '/includes/header.php';
             </div>
           </div>
         </div>
-        <!-- Scene 3: through the glass -->
-        <div class="hero-layer hero-layer--mid">
-          <span class="eyebrow mb-3">Chapter 01</span>
-          <p class="display-m m-0">Every story begins<br><span class="italic gold">behind the lens.</span></p>
-        </div>
-        <!-- Scene 4: floating gallery -->
-        <div class="hero-layer hero-layer--mid2">
-          <span class="eyebrow mb-3">Chapter 02</span>
-          <p class="display-m m-0" style="max-width:12ch">Every frame,<br><span class="italic gold">a memory.</span></p>
-        </div>
-        <!-- Scene 5: the orb → brand reveal -->
-        <div class="hero-layer hero-layer--end">
-          <div class="brand-reveal"><?= e($SITE['studioName']) ?></div>
-          <p class="label mt-2">Weddings · Portraits · Fashion · Commercial</p>
-          <div class="ctas">
-            <a href="photography.php" class="btn-lux btn-lux--solid"><span>Explore our work</span><span class="arr"></span></a>
-            <a href="contact.php" class="btn-lux"><span>Start a project</span></a>
-          </div>
-        </div>
 
         <div class="hero-meta">
-          <span style="width:140px"></span>
-          <div class="scroll-ind"><i></i>Scroll</div>
-          <div class="d-flex align-items-center gap-3"><div class="hero-progress"><span></span></div></div>
+          <div class="hs__count" aria-live="polite"><b>01</b> / <?= num2(count($heroSlides)) ?></div>
+          <div class="hs__bars" role="tablist" aria-label="Choose photo">
+<?php foreach ($heroSlides as $i => $ph): ?>
+            <button class="hs__bar<?= $i === 0 ? ' is-active' : '' ?>" role="tab" aria-label="Photo <?= $i + 1 ?>: <?= e($ph['title']) ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"><i></i></button>
+<?php endforeach; ?>
+          </div>
+          <div class="hs__cap"><span class="hs__cap-t"><?= e($heroSlides[0]['title']) ?></span> · <span class="hs__cap-c"><?= e($heroSlides[0]['cat']) ?></span></div>
         </div>
       </div>
     </section>
@@ -136,6 +124,24 @@ require __DIR__ . '/includes/header.php';
       </div>
     </section>
 
+    <!-- Editorial quote -->
+    <section class="section quote-sec">
+      <div class="container-lux">
+        <span class="eyebrow eyebrow--center" data-reveal="fade">Our way</span>
+        <blockquote class="quote" data-reveal="text">We don't stage your day. We <em>wait</em> for it — the glance, the laugh, the quiet before the vows.</blockquote>
+        <p class="label mt-4" data-reveal="fade">— <?= e($SITE['studioName']) ?></p>
+      </div>
+    </section>
+
+    <!-- Photo strip -->
+    <div class="strip" aria-label="Recent photographs">
+      <div class="strip__track">
+<?php $stripPhotos = array_slice($DATA['photos'], 0, 10); foreach ([0, 1] as $copy): foreach ($stripPhotos as $ph): ?>
+        <figure class="strip__item"<?= $copy ? ' aria-hidden="true"' : '' ?>><div class="media <?= wm_class($ph, true) ?>"><img src="<?= e($ph['src']) ?>" alt="<?= $copy ? '' : e($ph['title']) ?>" loading="lazy"<?= img_pos($ph) ?>></div></figure>
+<?php endforeach; endforeach; ?>
+      </div>
+    </div>
+
     <!-- Services teaser -->
     <section class="section bg-2">
       <div class="container-lux">
@@ -157,14 +163,23 @@ require __DIR__ . '/includes/header.php';
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__inner">
-        <span>Weddings</span><span class="fill">✦</span><span>Portraits</span><span class="fill">✦</span><span>Fashion</span><span class="fill">✦</span><span>Commercial</span><span class="fill">✦</span>
-        <span>Weddings</span><span class="fill">✦</span><span>Portraits</span><span class="fill">✦</span><span>Fashion</span><span class="fill">✦</span><span>Commercial</span><span class="fill">✦</span>
+    <!-- Type slider: three rows of service names drifting in alternate directions, with floating B&W photos -->
+<?php
+$allSvc   = array_merge(...array_values($DATA['services']));
+$typeRows = array_chunk(array_column($allSvc, 'name'), (int) ceil(count($allSvc) / 3));
+?>
+    <section class="tslide" aria-label="What we photograph">
+      <p class="sr-only"><?= e(implode('. ', array_column($allSvc, 'name'))) ?>.</p>
+      <div class="tslide__rows" aria-hidden="true">
+<?php foreach ($typeRows as $r => $names): $line = implode('. ', $names) . '. '; ?>
+        <div class="tslide__row<?= $r % 2 ? ' tslide__row--rev' : '' ?>"><div class="tslide__track"><span><?= e($line) ?></span><span><?= e($line) ?></span></div></div>
+<?php endforeach; ?>
       </div>
-    </div>
+      <figure class="tslide__pic tslide__pic--a" aria-hidden="true"><img src="assets/images/gallery/studio/warm-studio-portrait-of-a-smiling-man.webp" alt="" loading="lazy" style="object-position:center 25%"></figure>
+      <figure class="tslide__pic tslide__pic--b" aria-hidden="true"><img src="assets/images/gallery/wedding/joyful-haldi-celebration-in-bloom.webp" alt="" loading="lazy"></figure>
+    </section>
   </main>
 
 <?php
-$pageJs = ['assets/js/hero-sequence.js', 'assets/js/home.js'];
+$pageJs = ['assets/js/hero-slider.js', 'assets/js/home.js'];
 require __DIR__ . '/includes/footer.php';

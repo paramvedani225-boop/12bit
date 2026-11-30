@@ -92,3 +92,42 @@ function pack_spans(array $shapes, int $singleWide = 8): array
     }
     return $out;
 }
+
+/**
+ * Editorial layout for the photography grid (must match photoLayout() in assets/js/photography.js).
+ * Rhythm: a full-width cinematic feature (landscape photo) every third row, pairs in between.
+ * Pairs are sized so both photos in a row end up about the same height, so there are no gaps.
+ * @param string[] $shapes  'wide' | 'tall' | 'square'
+ * @return array<int, array{span:int, ratio:string, feature:bool}>
+ */
+function photo_layout(array $shapes): array
+{
+    $ratio = ['wide' => 'media--3x2', 'tall' => 'media--4x5', 'square' => 'media--1x1'];
+    /* [span A, span B, ratio A, ratio B] — ratios chosen so both photos in the row are the same height */
+    $pairs = [
+        'wide-wide'     => [6, 6, 'media--3x2', 'media--3x2'],
+        'wide-tall'     => [8, 4, 'media--8x5', 'media--4x5'],
+        'tall-wide'     => [4, 8, 'media--4x5', 'media--8x5'],
+        'wide-square'   => [7, 5, 'media--7x5', 'media--1x1'],
+        'square-wide'   => [5, 7, 'media--1x1', 'media--7x5'],
+        'tall-square'   => [6, 6, 'media--4x5', 'media--4x5'],
+        'square-tall'   => [6, 6, 'media--4x5', 'media--4x5'],
+    ];
+    $out = []; $n = count($shapes);
+    for ($i = 0, $row = 0; $i < $n; $row++) {
+        $s = $shapes[$i]; $next = $shapes[$i + 1] ?? null;
+        if ($s === 'wide' && ($row % 3 === 0 || $next === null)) {
+            $out[] = ['span' => 12, 'ratio' => 'media--21x9', 'feature' => true, 'solo' => false];
+            $i++; continue;
+        }
+        if ($next === null) {   // a lone portrait at the end sits centred
+            $out[] = ['span' => 6, 'ratio' => $ratio[$s], 'feature' => false, 'solo' => true];
+            break;
+        }
+        [$a, $b, $ra, $rb] = $pairs[$s . '-' . $next] ?? [6, 6, $ratio[$s], $ratio[$next]];
+        $out[] = ['span' => $a, 'ratio' => $ra, 'feature' => false, 'solo' => false];
+        $out[] = ['span' => $b, 'ratio' => $rb, 'feature' => false, 'solo' => false];
+        $i += 2;
+    }
+    return $out;
+}

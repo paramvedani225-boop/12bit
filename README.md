@@ -9,7 +9,7 @@ PHP multi-page site (PHP 8+, no framework): PHP renders every page, and the JS o
 ## Pages
 | File | Page |
 |---|---|
-| `index.php` | Homepage — loader, 240-frame scroll hero, intro + stats, horizontal selected projects, floating gallery, services teaser |
+| `index.php` | Homepage — loader, frame-by-frame photo slider hero, intro + stats, horizontal selected projects, floating gallery, quote, photo strip, services teaser, type slider |
 | `photography.php` | 8 categories (`?cat=Wedding`), asymmetric grid, hover zoom, Swiper full-screen lightbox |
 | `project.php?id=<slug>` | Case study from `$DATA['projects']` (unknown id → 404 status) |
 | `about.php` | Beyond the Frame, philosophy, methodology, stats, team |
@@ -40,7 +40,11 @@ It reports success if at least one of those worked. On local XAMPP, `mail()` nor
 - Branded copies for download/sharing: `tools/brand-previews.sh "STUDIO NAME" assets/images/photo/*.webp` → `assets/branded/` (originals untouched).
 - Default position is bottom-left. (The generator's ✦ mark has been removed from the hero frames; see `tools/extract-frames.sh`.)
 
-## Hero frame sequence
+## Hero photo slider (homepage)
+- `index.php` takes the first 8 landscape (`shape => 'wide'`) photos from `photos` in `includes/data.php`; reorder that list to change the slides.
+- Animation lives in `assets/js/hero-slider.js` (`DURATION` = seconds per photo).
+
+## Hero frame sequence (not used on the homepage any more; kept for reference)
 - Source: `assets/videos/reference-video.mp4` (unchanged copy).
 - Desktop 240 frames (1920px WebP), mobile 120 frames (1080×1080 centre crop). Progressive loading: every 8th frame → 4th → 2nd → all.
 - New video? Run `tools/extract-frames.sh path/to/video.mp4` and update the counts in `includes/config.php`.

@@ -11,25 +11,38 @@ $groupTitles = [
   'Add-ons'             => 'Add-<span class="italic gold">ons</span>',
 ];
 
+$SVC_DETAILS = require __DIR__ . '/includes/service-details.php';   // hero images for the hover preview
+$DETAILS     = $SVC_DETAILS;                                          // header.php reuses it for the nav dropdown
+
 require __DIR__ . '/includes/header.php';
 ?>
   <main>
-    <section class="page-hero">
-      <div class="container-lux">
-        <span class="eyebrow" data-reveal="fade">Services</span>
-        <h1 class="display-xl" data-reveal="text">What we <span class="italic gold">photograph.</span></h1>
-        <div class="page-hero__meta">
-          <p class="lead-lux m-0" data-reveal="fade">From your wedding day to your next product launch — every shoot is planned, lit and edited with the same cinematic care.</p>
+    <section class="sp-hero">
+      <div class="container-lux sp-hero__grid">
+        <div class="sp-hero__copy">
+          <span class="sp-hero__idx" data-reveal="fade">N° 03 <i></i> Services</span>
+          <h1 class="display-xl" data-reveal="text">What we <span class="italic gold">photograph.</span></h1>
+          <p class="lead-lux mt-4" data-reveal="fade">From your wedding day to your next product launch — every shoot is planned, lit and edited with the same cinematic care.</p>
+          <div class="sp-hero__chips" data-reveal="fade">
+<?php foreach ($DATA['services'] as $group => $items): ?>
+            <a href="#<?= e(strtolower(preg_replace('/[^a-z]+/i', '-', $group))) ?>" class="sp-chip"><b><?= num2(count($items)) ?></b><?= e($group) ?></a>
+<?php endforeach; ?>
+          </div>
         </div>
+        <figure class="sp-hero__media">
+          <div class="frame"><div class="media media--4x5 wm" data-reveal="clip"><img src="assets/images/gallery/pre-wedding/golden-hour-palace-stroll.webp" alt="Couple walking through heritage arches at golden hour" fetchpriority="high"></div></div>
+          <div class="frame sp-hero__inset" aria-hidden="true"><div class="media media--1x1"><img src="assets/images/gallery/studio/warm-studio-portrait-smile.webp" alt="" style="object-position:center 30%"></div></div>
+          <figcaption class="label">Palace Stroll — Pre-Wedding</figcaption>
+        </figure>
       </div>
     </section>
     <section class="pb-5">
       <div class="container-lux">
-<?php foreach ($DATA['services'] as $group => $items): ?>
-        <div class="svc-group">
-          <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4"><h2 class="display-m" data-reveal="text"><?= $groupTitles[$group] ?? e($group) ?></h2><span class="label"><?= num2(count($items)) ?> services</span></div>
-<?php foreach ($items as $i => $s): ?>
-          <div class="svc-row">
+<?php $g = 0; foreach ($DATA['services'] as $group => $items): $g++; ?>
+        <div class="svc-group" id="<?= e(strtolower(preg_replace('/[^a-z]+/i', '-', $group))) ?>">
+          <div class="svc-group__head"><span class="svc-group__n"><?= num2($g) ?></span><h2 class="display-m" data-reveal="text"><?= $groupTitles[$group] ?? e($group) ?></h2><span class="label"><?= num2(count($items)) ?> services</span></div>
+<?php foreach ($items as $i => $s): $img = $SVC_DETAILS[$s['slug']]['hero'] ?? ''; ?>
+          <div class="svc-row"<?= $img ? ' data-img="' . e($img) . '"' : '' ?>>
             <span class="n"><?= num2($i + 1) ?></span>
             <h3><a href="service.php?id=<?= e(urlencode($s['slug'])) ?>"><?= e($s['name']) ?></a></h3>
             <p><?= e($s['desc']) ?></p>
@@ -64,6 +77,8 @@ require __DIR__ . '/includes/header.php';
       </div>
     </section>
   </main>
+  <div class="svc-float" aria-hidden="true"><img alt=""></div>
 
 <?php
+$pageJs = ['assets/js/services.js'];
 require __DIR__ . '/includes/footer.php';
